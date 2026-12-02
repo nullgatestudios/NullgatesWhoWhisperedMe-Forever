@@ -67,7 +67,7 @@ ns.RegisterLanguagePack("esES", "Español", {
     ["Search"] = "Buscar",
     ["Select all"] = "Seleccionar todo",
     ["Select link"] = "Seleccionar enlace",
-    ["Sends one /who for the newest player without a level. The game only allows a /who from a click or key press, and a short wait between them."] = "Envía un /who para el jugador más reciente sin nivel. El juego solo permite un /who tras un clic o una tecla, y con una breve espera entre ellos.",
+    ["Sends one /who for the newest player without a level among those the filters show. The game only allows a /who from a click or key press, and a short wait between them."] = "Envía un /who para el jugador más reciente sin nivel entre los que muestran los filtros. El juego solo permite un /who tras un clic o una tecla, y con una breve espera entre ellos.",
     ["Showing %d of %d"] = "Mostrando %d de %d",
     ["Status"] = "Estado",
     ["Still waiting for the answer about %s."] = "Aún esperando la respuesta sobre %s.",

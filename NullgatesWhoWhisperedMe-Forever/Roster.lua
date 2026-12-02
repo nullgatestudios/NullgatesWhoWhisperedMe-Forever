@@ -98,10 +98,11 @@ local function Waiting(entry, now)
     return nil
 end
 
--- The next player to look up: first lookups before retries, newest whisper first.
-function Roster.Next(now)
+-- The next player to look up: first lookups before retries, newest whisper first. list: the
+-- entries to choose from (the ones the filters show), default everyone.
+function Roster.Next(now, list)
     local best, bestRank
-    for _, entry in pairs(entries) do
+    for _, entry in pairs(list or entries) do
         local rank = Waiting(entry, now)
         if rank and (not best or rank > bestRank or (rank == bestRank and
             (entry.time > best.time or (entry.time == best.time and Key(entry.name) < Key(best.name))))) then
@@ -111,9 +112,9 @@ function Roster.Next(now)
     return best
 end
 
-function Roster.QueueSize(now)
+function Roster.QueueSize(now, list)
     local n = 0
-    for _, entry in pairs(entries) do
+    for _, entry in pairs(list or entries) do
         if Waiting(entry, now) then n = n + 1 end
     end
     return n

@@ -67,7 +67,7 @@ ns.RegisterLanguagePack("zhCN", "简体中文", {
     ["Search"] = "搜索",
     ["Select all"] = "全选",
     ["Select link"] = "选中链接",
-    ["Sends one /who for the newest player without a level. The game only allows a /who from a click or key press, and a short wait between them."] = "为最新一位等级未知的玩家发送一次 /who。游戏只允许通过点击或按键发送 /who，并且两次之间需要短暂等待。",
+    ["Sends one /who for the newest player without a level among those the filters show. The game only allows a /who from a click or key press, and a short wait between them."] = "为筛选显示的玩家中最新一位等级未知的玩家发送一次 /who。游戏只允许通过点击或按键发送 /who，并且两次之间需要短暂等待。",
     ["Showing %d of %d"] = "显示 %d / %d",
     ["Status"] = "状态",
     ["Still waiting for the answer about %s."] = "仍在等待关于 %s 的回复。",

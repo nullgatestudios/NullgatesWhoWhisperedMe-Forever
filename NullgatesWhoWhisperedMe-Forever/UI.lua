@@ -38,6 +38,9 @@ end
 
 local function Filters() return ns.db.filters end
 
+-- The players the filters let through (what the window shows), open or not.
+local function Visible() return Roster.Filter(Roster.All(), Filters()) end
+
 local function SetTitle(f, text)
     if type(f.SetTitle) == "function" then f:SetTitle(text)
     elseif type(f.TitleText) == "table" then f.TitleText:SetText(text)
@@ -69,29 +72,35 @@ function UI.Invite(name)
     if type(invite) == "function" then invite(name) end
 end
 
--- A click: sends the next queued lookup, or says why it can't.
-function UI.LookupNext()
-    local now = GetTime()
+-- Why a lookup can't be sent right now (printed), or nil when it can. quiet: the window shows the
+-- cooldown already, so it isn't printed.
+local function CantLookUp(now, quiet)
     if not Who.Available() then
         ns.Print(L["This game client has no /who for addons."])
     elseif Who.Pending() then
         ns.Print(string.format(L["Still waiting for the answer about %s."], Who.Pending().name))
     elseif Who.Wait(now) > 0 then
-        if not (frame and frame:IsShown()) then
-            ns.Print(string.format(L["Next lookup in %d s."], math.ceil(Who.Wait(now))))
-        end
-    elseif not Who.Next(now, time()) then
-        if not (frame and frame:IsShown()) then ns.Print(L["Nobody is waiting for a lookup."]) end
+        if not quiet then ns.Print(string.format(L["Next lookup in %d s."], math.ceil(Who.Wait(now)))) end
+    else
+        return nil
+    end
+    return true
+end
+
+-- A click: sends the next queued lookup among the players the filters show, or says why it can't.
+function UI.LookupNext()
+    local now = GetTime()
+    local open = frame and frame:IsShown()
+    if not CantLookUp(now, open) and not Who.Next(now, time(), Visible()) and not open then
+        ns.Print(L["Nobody is waiting for a lookup."])
     end
     UI.Refresh()
 end
 
+-- The menu's Look up now (a click): this player, whatever their status.
 local function LookupNow(entry)
-    if Who.Ready(GetTime()) then
-        if entry.status ~= "looking" then Who.Send(entry, GetTime()) end
-    else
-        ns.Print(string.format(L["Next lookup in %d s."], math.max(1, math.ceil(Who.Wait(GetTime())))))
-    end
+    local now = GetTime()
+    if not CantLookUp(now) then Who.Send(entry, now) end
     UI.Refresh()
 end
 
@@ -138,8 +147,10 @@ local function ShowMenu(entry)
             button:SetPoint("TOP", menu, "TOP", 0, -28 - (i - 1) * 28)
             button:SetText(item[1])
             button:SetScript("OnClick", function()
+                -- The action first, while the click is still being handled (a /who needs a click).
+                local entry = menu.entry
+                if entry then item[2](entry) end
                 menu:Hide()
-                if menu.entry then item[2](menu.entry) end
             end)
         end
         if UISpecialFrames then table.insert(UISpecialFrames, "NullgatesWhoWhisperedMeMenu") end
@@ -362,7 +373,7 @@ local function BuildBottom()
     lookup:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText(L["Look up next"])
-        GameTooltip:AddLine(L["Sends one /who for the newest player without a level. The game only allows a /who from a click or key press, and a short wait between them."], 1, 1, 1, true)
+        GameTooltip:AddLine(L["Sends one /who for the newest player without a level among those the filters show. The game only allows a /who from a click or key press, and a short wait between them."], 1, 1, 1, true)
         GameTooltip:Show()
     end)
     lookup:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -487,7 +498,7 @@ end
 
 local function UpdateLookup(now)
     local wall = time()
-    local queue = Roster.QueueSize(wall)
+    local queue = Roster.QueueSize(wall, Visible())
     local text
     if not Who.Available() then
         text = L["Lookups unavailable in this client."]
@@ -518,7 +529,7 @@ function UI.Refresh()
         header.text:SetText(header.col.label .. mark)
     end
     local all = Roster.All()
-    shown = Roster.Sort(Roster.Filter(all, Filters()), sort)
+    shown = Roster.Sort(Visible(), sort)
     -- Players already in your group drop to the bottom.
     local others, members = {}, {}
     for _, entry in ipairs(shown) do

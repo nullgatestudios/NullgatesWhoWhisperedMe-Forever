@@ -67,7 +67,7 @@ ns.RegisterLanguagePack("ruRU", "Русский", {
     ["Search"] = "Поиск",
     ["Select all"] = "Выделить всё",
     ["Select link"] = "Выделить ссылку",
-    ["Sends one /who for the newest player without a level. The game only allows a /who from a click or key press, and a short wait between them."] = "Отправляет один /who для самого нового игрока без уровня. Игра разрешает /who только после щелчка или нажатия клавиши и с короткой паузой между ними.",
+    ["Sends one /who for the newest player without a level among those the filters show. The game only allows a /who from a click or key press, and a short wait between them."] = "Отправляет один /who для самого нового игрока без уровня среди тех, кого показывают фильтры. Игра разрешает /who только после щелчка или нажатия клавиши и с короткой паузой между ними.",
     ["Showing %d of %d"] = "Показано %d из %d",
     ["Status"] = "Статус",
     ["Still waiting for the answer about %s."] = "Ещё жду ответа о %s.",

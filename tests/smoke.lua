@@ -244,6 +244,14 @@ db.filters.classes.PRIEST = true
 ns.UI.Refresh()
 OK(RowNames() == "Quiet,Healbot", "a class filter: the priest, and Quiet whose class is unknown")
 db.filters.classes.PRIEST = nil
+-- Look up next only picks from the players the filters show.
+db.filters.text = "healbot"
+ns.UI.Refresh()
+Tick(10)
+lookup.scripts.OnClick(lookup)
+OK(sent[#sent] == 'n-"Healbot"', "filtered to Healbot: Look up next skips Quiet (newer, but hidden)")
+Tick(6)
+db.filters.text = ""
 
 local levelHeader
 for _, f in ipairs(frames) do if f.col and f.col.key == "level" then levelHeader = f end end
@@ -260,6 +268,21 @@ OK(invited[#invited] == "Stabby", "a double-click invites them")
 stabbyRow.scripts.OnClick(stabbyRow, "RightButton")
 local menu = NullgatesWhoWhisperedMeMenu
 OK(menu and menu.shown and menu.entry == stabby, "a right-click opens the menu")
+-- Look up now: this player, even one already found, sent from the menu click.
+local lookNow
+for _, f in ipairs(frames) do if f.text == "Look up now" then lookNow = f end end
+Tick(10)
+local sentBefore = #sent
+lookNow.scripts.OnClick(lookNow)
+OK(#sent == sentBefore + 1 and sent[#sent] == 'n-"Stabby"' and stabby.status == "looking" and not menu.shown,
+    "Look up now sends a /who for that player and closes the menu")
+whoResults = { { fullName = "Stabby", level = 45, filename = "ROGUE" } }
+Fire("WHO_LIST_UPDATE")
+OK(stabby.level == 45 and stabby.status == "found", "and the answer updates them")
+stabbyRow.scripts.OnClick(stabbyRow, "RightButton")
+lookNow.scripts.OnClick(lookNow)
+OK(#sent == sentBefore + 1 and printed[#printed]:find("Next lookup in", 1, true), "during the cooldown it says when the next lookup can go")
+stabbyRow.scripts.OnClick(stabbyRow, "RightButton")
 local dismiss
 for _, f in ipairs(frames) do if f.text == "Dismiss" then dismiss = f end end
 dismiss.scripts.OnClick(dismiss)

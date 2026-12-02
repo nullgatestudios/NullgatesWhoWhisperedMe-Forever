@@ -2,7 +2,7 @@
 ## Title: |cff00c0ffNullgate's Who Whispered Me|r - |cffffd100Forever|r
 ## Notes: Lists everyone who whispers you while you form a group, with level and class, sorting and filters.
 ## Author: Nullgate Studios
-## Version: 1.0.0-beta.1
+## Version: 1.0.0-beta.2
 ## X-Curse-Project-ID: 1829641
 ## IconTexture: Interface\Icons\INV_Letter_15
 ## SavedVariables: NullgatesWhoWhisperedMeDB

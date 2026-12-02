@@ -67,7 +67,7 @@ ns.RegisterLanguagePack("koKR", "한국어", {
     ["Search"] = "검색",
     ["Select all"] = "모두 선택",
     ["Select link"] = "링크 선택",
-    ["Sends one /who for the newest player without a level. The game only allows a /who from a click or key press, and a short wait between them."] = "레벨을 모르는 가장 최근 플레이어에게 /who를 한 번 보냅니다. 게임은 클릭이나 키 입력으로만 /who를 허용하며, 사이에 잠깐 기다려야 합니다.",
+    ["Sends one /who for the newest player without a level among those the filters show. The game only allows a /who from a click or key press, and a short wait between them."] = "필터에 표시된 플레이어 중 레벨을 모르는 가장 최근 플레이어에게 /who를 한 번 보냅니다. 게임은 클릭이나 키 입력으로만 /who를 허용하며, 사이에 잠깐 기다려야 합니다.",
     ["Showing %d of %d"] = "%d / %d 표시",
     ["Status"] = "상태",
     ["Still waiting for the answer about %s."] = "%s에 대한 응답을 아직 기다리는 중입니다.",

@@ -2,6 +2,16 @@
 
 All notable changes to **Nullgate's Who Whispered Me - Forever** are documented below.
 
+## [1.0.0-beta.2] - 2026-12-01
+
+### Changed
+
+- **Look up next follows your filters.** It only looks up players the window shows, and the queue count only counts them. The key binding uses your filters too, even with the window closed.
+
+### Fixed
+
+- **Look up now** from the right-click menu sends the /who as part of your click, before the menu closes. If it can't send yet, it says why: still waiting for an earlier answer, or how many seconds until the next lookup.
+
 ## [1.0.0-beta.1] - 2026-11-24: First Beta
 
 The first test version. Everything below is built and tested outside the game, but not yet in the real client, so please report anything that doesn't work.

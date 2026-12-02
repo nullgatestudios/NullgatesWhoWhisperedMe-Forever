@@ -205,9 +205,10 @@ function Who.Tick(now)
     return false
 end
 
--- Sends the next queued lookup (the Look up next button and its key binding).
-function Who.Next(now, wallNow)
-    local entry = Roster.Next(wallNow)
+-- Sends the next queued lookup among `list` (default everyone; the Look up next button and its
+-- key binding pass the players the filters show).
+function Who.Next(now, wallNow, list)
+    local entry = Roster.Next(wallNow, list)
     if not entry then return false end
     return Who.Send(entry, now)
 end
